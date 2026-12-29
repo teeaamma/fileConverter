@@ -13,10 +13,11 @@ public class InboxRepository {
     private final JdbcClient jdbc;
 
     public boolean existsById(UUID id) {
-        return jdbc.sql("SELECT EXISTS(SELECT 1 FROM inbox WHERE id = :id)")
+        return jdbc.sql("SELECT id FROM inbox WHERE id = :id")
                 .param("id", id)
-                .query(Boolean.class)
-                .single();
+                .query(UUID.class)
+                .optional()
+                .isPresent();
     }
 
     public boolean insertIfNotExists(UUID id) {
